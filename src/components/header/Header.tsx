@@ -1,15 +1,26 @@
+// components
+import Search from '../search/Search';
+
 // extras
 import { navLinks } from '../../utils/constants';
 
 function Header() {
   return (
     <header className='sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-slate-200 shadow-sm'>
-      <div className='max-w-7xl mx-auto flex items-center justify-between px-6 py-4'>
-        <h3 className='text-2xl font-bold bg-linear-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent tracking-tight'>
+      <div className='max-w-7xl mx-auto flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-6 py-4 gap-4'>
+        <h3 className='text-2xl font-bold bg-linear-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent tracking-tight shrink-0'>
           E-commerce
         </h3>
-        <nav>
-          <ul className='hidden md:flex items-center gap-x-8 text-sm font-medium text-slate-700'>
+        <div className='flex-1 min-w-0'>
+          <Search
+            name='search'
+            value=''
+            onChange={() => {}}
+            onClear={() => {}}
+          />
+        </div>
+        <nav className='hidden md:flex items-center gap-x-8 text-sm font-medium text-slate-700 shrink-0'>
+          <ul className='flex items-center gap-x-8'>
             {navLinks.map((link) => (
               <li
                 key={link.id}
