@@ -13,6 +13,7 @@ function Search({ name, value, onChange, onClear }: SearchProps) {
       <span className='absolute left-3 top-1/2 -translate-y-1/2'>🔍</span>
       <input
         type='text'
+        id={name}
         name={name}
         value={value}
         onChange={onChange}
