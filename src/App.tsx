@@ -1,8 +1,11 @@
+// components
+import Header from './components/header/Header';
+
 function App() {
   return (
-    <div>
-      <p>hello world</p>
-    </div>
+    <main>
+      <Header />
+    </main>
   );
 }
 
