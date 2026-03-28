@@ -1,0 +1,21 @@
+export type NavLink = {
+  id: number;
+  text: string;
+  url: string;
+};
+
+export type Product = {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  inStock: boolean;
+  category: 'T-Shirt' | 'Jeans' | 'Jacket' | 'Dress' | 'Shoes';
+  sizes: string[];
+  colors: string[];
+  material: string;
+  brand: string;
+  rating?: number;
+  images: string[];
+  dateAdded: Date;
+};
