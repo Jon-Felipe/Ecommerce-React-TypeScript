@@ -33,6 +33,12 @@ function Header() {
             ))}
           </ul>
         </nav>
+        <div className='relative cursor-pointer text-slate-700 hover:text-indigo-600 transition'>
+          🛒
+          <span className='absolute -top-2 -right-2 bg-indigo-500 text-white text-xs px-1.5 rounded-full'>
+            0
+          </span>
+        </div>
       </div>
     </header>
   );
