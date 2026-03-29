@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 
 // components
@@ -7,6 +8,8 @@ import Search from '../search/Search';
 import { navLinks } from '../../utils/constants';
 
 function Header() {
+  const [search, setSearch] = useState<string>('');
+
   return (
     <header className='sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-slate-200 shadow-sm'>
       <div className='max-w-7xl mx-auto flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-6 py-4 gap-4'>
@@ -16,9 +19,9 @@ function Header() {
         <div className='flex-1 min-w-0'>
           <Search
             name='search'
-            value=''
-            onChange={() => {}}
-            onClear={() => {}}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onClear={() => setSearch('')}
           />
         </div>
         <nav className='hidden md:flex items-center gap-x-8 text-sm font-medium text-slate-700 shrink-0'>
