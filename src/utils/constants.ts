@@ -36,7 +36,9 @@ export const products: Product[] = [
     material: 'Cotton',
     brand: 'UrbanWear',
     rating: 4.5,
-    images: ['https://example.com/images/hoodie1.jpg'],
+    images: [
+      'https://assets.superbalistcdn.co.za/300x432/filters:quality(75):format(jpg)/4375221/original.jpg',
+    ],
     dateAdded: new Date('2026-03-01'),
   },
   {
@@ -51,7 +53,9 @@ export const products: Product[] = [
     material: 'Denim',
     brand: 'DenimCo',
     rating: 4.2,
-    images: ['https://example.com/images/jeans1.jpg'],
+    images: [
+      'https://assets.superbalistcdn.co.za/300x432/filters:quality(75):format(jpg)/4654601/original.jpg',
+    ],
     dateAdded: new Date('2026-02-15'),
   },
   {
@@ -66,7 +70,9 @@ export const products: Product[] = [
     material: 'Cotton',
     brand: 'BasicThreads',
     rating: 4.0,
-    images: ['https://example.com/images/tshirt1.jpg'],
+    images: [
+      'https://assets.superbalistcdn.co.za/300x432/filters:quality(75):format(jpg)/4738400/original.jpg',
+    ],
     dateAdded: new Date('2026-01-20'),
   },
   {
@@ -81,7 +87,9 @@ export const products: Product[] = [
     material: 'Faux Leather',
     brand: 'MotoStyle',
     rating: 4.8,
-    images: ['https://example.com/images/leatherjacket1.jpg'],
+    images: [
+      'https://assets.superbalistcdn.co.za/300x432/filters:quality(75):format(jpg)/4857354/original.jpg',
+    ],
     dateAdded: new Date('2026-03-10'),
   },
   {
@@ -96,7 +104,9 @@ export const products: Product[] = [
     material: 'Polyester',
     brand: 'SunnyStyle',
     rating: 4.6,
-    images: ['https://example.com/images/dress1.jpg'],
+    images: [
+      'https://assets.superbalistcdn.co.za/300x432/filters:quality(75):format(jpg)/4818487/original.jpg',
+    ],
     dateAdded: new Date('2026-02-28'),
   },
   {
@@ -111,7 +121,9 @@ export const products: Product[] = [
     material: 'Mesh & Rubber',
     brand: 'FastFeet',
     rating: 4.4,
-    images: ['https://example.com/images/sneakers1.jpg'],
+    images: [
+      'https://assets.superbalistcdn.co.za/300x432/filters:quality(75):format(jpg)/4766890/original.jpg',
+    ],
     dateAdded: new Date('2026-03-05'),
   },
   {
@@ -126,7 +138,9 @@ export const products: Product[] = [
     material: 'Denim',
     brand: 'DenimCo',
     rating: 4.3,
-    images: ['https://example.com/images/denimjacket1.jpg'],
+    images: [
+      'https://assets.superbalistcdn.co.za/300x432/filters:quality(75):format(jpg)/4656972/original.jpg',
+    ],
     dateAdded: new Date('2026-01-10'),
   },
   {
@@ -141,7 +155,9 @@ export const products: Product[] = [
     material: 'Cotton',
     brand: 'PrintWorld',
     rating: 4.1,
-    images: ['https://example.com/images/graphictee1.jpg'],
+    images: [
+      'https://assets.superbalistcdn.co.za/300x432/filters:quality(75):format(jpg)/4767426/original.jpg',
+    ],
     dateAdded: new Date('2026-03-12'),
   },
   {
