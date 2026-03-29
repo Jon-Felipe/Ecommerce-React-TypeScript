@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 // extras
 import heroImage from '../../assets/hero-product.jpg';
 
@@ -13,9 +15,12 @@ function Hero() {
             Fresh styles for your wardrobe. Explore now and get free shipping on
             orders over $50.
           </p>
-          <button className='px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white font-semibold rounded-lg transition cursor-pointer'>
+          <Link
+            to='/products'
+            className='px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white font-semibold rounded-lg transition cursor-pointer'
+          >
             Shop Now
-          </button>
+          </Link>
         </div>
 
         <div className='flex-1'>
