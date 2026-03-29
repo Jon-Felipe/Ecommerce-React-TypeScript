@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 // components
 import Search from '../search/Search';
 
@@ -26,9 +28,12 @@ function Header() {
                 key={link.id}
                 className='relative group transition duration-300'
               >
-                <span className='cursor-pointer hover:text-indigo-600 transition-colors duration-300'>
+                <Link
+                  to={link.url}
+                  className='cursor-pointer hover:text-indigo-600 transition-colors duration-300'
+                >
                   {link.text}
-                </span>
+                </Link>
               </li>
             ))}
           </ul>
