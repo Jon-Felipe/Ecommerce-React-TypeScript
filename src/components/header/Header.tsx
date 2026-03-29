@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { useSelector } from 'react-redux';
+import type { RootState } from '../../store';
 
 // components
 import Search from '../search/Search';
@@ -9,6 +11,8 @@ import { navLinks } from '../../utils/constants';
 
 function Header() {
   const [search, setSearch] = useState<string>('');
+
+  const cartItems = useSelector((state: RootState) => state.cart.items);
 
   return (
     <header className='sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-slate-200 shadow-sm'>
@@ -44,7 +48,7 @@ function Header() {
         <div className='relative cursor-pointer text-slate-700 hover:text-indigo-600 transition'>
           🛒
           <span className='absolute -top-2 -right-2 bg-indigo-500 text-white text-xs px-1.5 rounded-full'>
-            0
+            {cartItems.length}
           </span>
         </div>
       </div>
