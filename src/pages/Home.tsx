@@ -1,5 +1,4 @@
 // components
-import Header from '../components/header/Header';
 import Hero from '../components/hero/Hero';
 import ProductCard from '../components/product-card/ProductCard';
 
@@ -9,7 +8,6 @@ import { products } from '../utils/constants';
 function Home() {
   return (
     <main>
-      <Header />
       <Hero />
       <section className='max-w-7xl mx-auto px-4 md:px-6 py-12'>
         <h2 className='text-3xl font-bold mb-8 text-gray-900'>
