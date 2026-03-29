@@ -1,9 +1,18 @@
+import { MemoryRouter } from 'react-router';
 import { render, screen } from '@testing-library/react';
 import Hero from './Hero';
 
+const HeroWrapper = () => {
+  return (
+    <MemoryRouter>
+      <Hero />
+    </MemoryRouter>
+  );
+};
+
 describe('Hero Component', () => {
   it('renders the Hero component', () => {
-    render(<Hero />);
+    render(<HeroWrapper />);
 
     expect(
       screen.getByRole('heading', {
@@ -14,8 +23,6 @@ describe('Hero Component', () => {
     expect(
       screen.getByRole('img', { name: /featured product/i }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /shop now/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /shop now/i })).toBeInTheDocument();
   });
 });
