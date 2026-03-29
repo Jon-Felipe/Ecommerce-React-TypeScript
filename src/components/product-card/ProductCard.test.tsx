@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import userEvent from '@testing-library/user-event';
 
 import { renderWithProviders } from '../../utils/testUtils';
@@ -26,7 +27,11 @@ describe('ProductCard Component', () => {
   };
 
   it('renders the ProductCard component', () => {
-    renderWithProviders(<ProductCard product={product} />);
+    renderWithProviders(
+      <MemoryRouter>
+        <ProductCard product={product} />
+      </MemoryRouter>,
+    );
 
     expect(
       screen.getByRole('img', { name: /classic hoodie/i }),
@@ -43,7 +48,9 @@ describe('ProductCard Component', () => {
 
   it('should disable add to cart button if product is out of stock', () => {
     renderWithProviders(
-      <ProductCard product={{ ...product, inStock: false }} />,
+      <MemoryRouter>
+        <ProductCard product={{ ...product, inStock: false }} />
+      </MemoryRouter>,
     );
 
     const addToCartBtn = screen.getByRole('button', { name: /add to cart/i });
@@ -52,7 +59,9 @@ describe('ProductCard Component', () => {
 
   it('should show "Out of Stock" label when product is unavailable', () => {
     renderWithProviders(
-      <ProductCard product={{ ...product, inStock: false }} />,
+      <MemoryRouter>
+        <ProductCard product={{ ...product, inStock: false }} />
+      </MemoryRouter>,
     );
 
     expect(screen.getByText(/out of stock/i)).toBeInTheDocument();
@@ -61,7 +70,11 @@ describe('ProductCard Component', () => {
   it('should add item to cart when button is clicked', async () => {
     const user = userEvent.setup();
 
-    const { store } = renderWithProviders(<ProductCard product={product} />);
+    const { store } = renderWithProviders(
+      <MemoryRouter>
+        <ProductCard product={product} />
+      </MemoryRouter>,
+    );
 
     const addToCartBtn = screen.getByRole('button', { name: /add to cart/i });
 
@@ -84,7 +97,11 @@ describe('ProductCard Component', () => {
   it('should increase quantity if same product is added twice', async () => {
     const user = userEvent.setup();
 
-    const { store } = renderWithProviders(<ProductCard product={product} />);
+    const { store } = renderWithProviders(
+      <MemoryRouter>
+        <ProductCard product={product} />
+      </MemoryRouter>,
+    );
 
     const addToCartBtn = screen.getByRole('button', { name: /add to cart/i });
 
