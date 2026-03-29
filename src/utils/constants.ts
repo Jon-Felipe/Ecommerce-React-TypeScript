@@ -191,3 +191,47 @@ export const products: Product[] = [
     dateAdded: new Date('2026-03-15'),
   },
 ];
+
+export const categories = ['Jacket', 'Jeans', 'T-Shirt', 'Dress', 'Shoes'];
+
+export const sizes = [
+  'S',
+  'M',
+  'L',
+  'XL',
+  '6',
+  '7',
+  '8',
+  '9',
+  '10',
+  '11',
+  '28',
+  '30',
+  '32',
+  '34',
+  '36',
+];
+
+export const colours = [
+  'Black',
+  'White',
+  'Grey',
+  'Blue',
+  'Brown',
+  'Yellow',
+  'Red',
+  'Green',
+  'Pink',
+  'Tan',
+  'Olive',
+];
+
+export const brands = [
+  'UrbanWear',
+  'DenimCo',
+  'BasicThreads',
+  'MotoStyle',
+  'SunnyStyle',
+  'FastFeet',
+  'PrintWorld',
+];
