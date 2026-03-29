@@ -5,7 +5,7 @@ export type NavLink = {
 };
 
 export type Product = {
-  id: number;
+  id: number | string;
   name: string;
   description: string;
   price: number;
@@ -18,4 +18,11 @@ export type Product = {
   rating?: number;
   images: string[];
   dateAdded: Date;
+};
+
+export type CartItem = {
+  id: number | string;
+  name: string;
+  price: number;
+  quantity: number;
 };

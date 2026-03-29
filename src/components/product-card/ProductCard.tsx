@@ -1,11 +1,27 @@
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../../features/cart/cartSlice';
+
 // extras
-import type { Product } from '../../utils/types';
+import type { CartItem, Product } from '../../utils/types';
 
 type ProductProps = {
   product: Product;
 };
 
 function ProductCard({ product }: ProductProps) {
+  const dispatch = useDispatch();
+
+  function handleAddToCart() {
+    const newCartItem: CartItem = {
+      id: product.id.toString(),
+      name: product.name,
+      price: product.price,
+      quantity: 1,
+    };
+
+    dispatch(addToCart(newCartItem));
+  }
+
   return (
     <div className='bg-white rounded-lg shadow hover:shadow-lg transition flex flex-col'>
       <div className='"relative w-full aspect-300/432 overflow-hidden rounded-t-lg'>
@@ -39,6 +55,7 @@ function ProductCard({ product }: ProductProps) {
               ? 'bg-indigo-500 hover:bg-indigo-600 cursor-pointer'
               : 'bg-gray-300 cursor-not-allowed'
           }`}
+          onClick={handleAddToCart}
         >
           Add to Cart
         </button>
