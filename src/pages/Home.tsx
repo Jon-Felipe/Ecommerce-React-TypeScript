@@ -1,9 +1,6 @@
 // components
 import Hero from '../components/hero/Hero';
-import ProductCard from '../components/product-card/ProductCard';
-
-// extras
-import { products } from '../utils/constants';
+import ProductList from '../components/product-list/ProductList';
 
 function Home() {
   return (
@@ -14,11 +11,7 @@ function Home() {
           Featured Products
         </h2>
 
-        <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6'>
-          {products.slice(0, 8).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <ProductList />
       </section>
     </main>
   );
