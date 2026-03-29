@@ -2,7 +2,9 @@ import { Route, Routes } from 'react-router';
 
 // pages
 import Home from './pages/Home';
+import About from './pages/About';
 import Products from './pages/Products';
+import Contact from './pages/Contact';
 
 // components
 import MainLayout from './components/shared/MainLayout';
@@ -12,7 +14,9 @@ function App() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route index element={<Home />} />
+        <Route path='/about' element={<About />} />
         <Route path='/products' element={<Products />} />
+        <Route path='/contact' element={<Contact />} />
       </Route>
     </Routes>
   );
