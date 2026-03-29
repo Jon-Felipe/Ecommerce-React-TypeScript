@@ -1,10 +1,11 @@
 import { MemoryRouter } from 'react-router';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderWithProviders } from '../../utils/testUtils';
 import Header from './Header';
 
 describe('Header Component', () => {
   it('renders the header component', () => {
-    render(
+    renderWithProviders(
       <MemoryRouter>
         <Header />
       </MemoryRouter>,
