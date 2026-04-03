@@ -6,6 +6,7 @@ import About from './pages/About';
 import Products from './pages/Products';
 import Product from './pages/Product';
 import Contact from './pages/Contact';
+import Cart from './pages/Cart';
 
 // components
 import MainLayout from './components/shared/MainLayout';
@@ -19,6 +20,7 @@ function App() {
         <Route path='/products' element={<Products />} />
         <Route path='/products/:id' element={<Product />} />
         <Route path='/contact' element={<Contact />} />
+        <Route path='/cart' element={<Cart />} />
       </Route>
     </Routes>
   );
