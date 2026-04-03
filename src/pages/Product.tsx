@@ -1,12 +1,27 @@
 import { Link, useParams } from 'react-router';
+import { useDispatch } from 'react-redux';
 
 // extras
 import { products } from '../utils/constants';
+import { addToCart } from '../features/cart/cartSlice';
+import type { CartItem } from '../utils/types';
 
 function Product() {
   const { id } = useParams<{ id: string }>();
+  const dispatch = useDispatch();
 
   const product = products.find((product) => product.id.toString() === id);
+
+  function handleOnAddToCart() {
+    const cartItem: CartItem = {
+      id: product?.id || '',
+      name: product?.name || '',
+      price: product?.price || 0,
+      quantity: 1,
+    };
+
+    dispatch(addToCart(cartItem));
+  }
 
   return (
     <main className='max-w-7xl mx-auto px-4 md:px-6 py-12'>
@@ -99,6 +114,7 @@ function Product() {
                   ? 'bg-indigo-500 hover:bg-indigo-600 cursor-pointer'
                   : 'bg-gray-300 cursor-not-allowed'
               }`}
+              onClick={handleOnAddToCart}
             >
               Add to Cart
             </button>
