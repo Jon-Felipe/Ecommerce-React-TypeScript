@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { useDispatch } from 'react-redux';
-import { addToCart } from '../../features/cart/cartSlice';
 
 // extras
+import { addToCart } from '../../features/cart/cartSlice';
 import type { CartItem, Product } from '../../utils/types';
 
 type ProductProps = {
@@ -10,6 +11,9 @@ type ProductProps = {
 };
 
 function ProductCard({ product }: ProductProps) {
+  const [selectedSize, setSelectedSize] = useState<string>('');
+  const [selectedColour, setSelectedColour] = useState<string>('');
+
   const dispatch = useDispatch();
 
   function handleAddToCart() {
@@ -53,7 +57,14 @@ function ProductCard({ product }: ProductProps) {
         <p className='text-indigo-500 font-bold mt-2'>${product.price}</p>
 
         {product.sizes && (
-          <select className='mt-2 border rounded p-1 text-sm cursor-pointer'>
+          <select
+            value={selectedSize}
+            onChange={(e) => setSelectedSize(e.target.value)}
+            className='mt-2 border rounded p-1 text-sm cursor-pointer'
+          >
+            <option value='' disabled hidden>
+              Select Size
+            </option>
             {product.sizes.map((size) => (
               <option key={size} value={size}>
                 Size: {size}
@@ -68,7 +79,10 @@ function ProductCard({ product }: ProductProps) {
               <button
                 key={colour}
                 type='button'
-                className='w-6 h-6 rounded-full border-2 border-gray-300 cursor-pointer'
+                onClick={() => setSelectedColour(colour)}
+                className={`w-6 h-6 rounded-full border-2 cursor-pointer ${
+                  selectedColour === colour ? 'border-black' : 'border-gray-300'
+                }`}
                 style={{ backgroundColor: colour }}
               />
             ))}
