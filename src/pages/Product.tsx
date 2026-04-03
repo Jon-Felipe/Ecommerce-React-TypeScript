@@ -8,6 +8,7 @@ import { addToCart } from '../features/cart/cartSlice';
 import type { CartItem } from '../utils/types';
 
 function Product() {
+  const [selectedQuantity, setSelectedQuantity] = useState<number>(1);
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [selectedColour, setSelectedColour] = useState<string>('');
 
@@ -21,7 +22,7 @@ function Product() {
       id: product?.id || '',
       name: product?.name || '',
       price: product?.price || 0,
-      quantity: 1,
+      quantity: selectedQuantity,
       size: selectedSize,
       colour: selectedColour,
     };
@@ -121,10 +122,12 @@ function Product() {
 
           <div className='flex items-center gap-4 mb-4'>
             <input
+              id='quantity'
               type='number'
               name='quantity'
-              value={1}
-              id='quantity'
+              value={selectedQuantity}
+              min={1}
+              onChange={(e) => setSelectedQuantity(+e.target.value)}
               className='border border-gray-300 rounded-lg px-3 py-2 w-20'
             />
             <button
