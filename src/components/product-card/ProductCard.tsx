@@ -17,14 +17,20 @@ function ProductCard({ product }: ProductProps) {
   const dispatch = useDispatch();
 
   function handleAddToCart() {
-    const newCartItem: CartItem = {
+    const cartItem: CartItem = {
       id: product.id.toString(),
       name: product.name,
       price: product.price,
       quantity: 1,
+      size: selectedSize,
+      colour: selectedColour,
     };
 
-    dispatch(addToCart(newCartItem));
+    if (!selectedSize || !selectedColour) {
+      alert('Please select a size and colour');
+    } else {
+      dispatch(addToCart(cartItem));
+    }
   }
 
   return (

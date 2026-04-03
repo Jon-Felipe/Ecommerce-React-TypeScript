@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useDispatch } from 'react-redux';
 
@@ -7,6 +8,9 @@ import { addToCart } from '../features/cart/cartSlice';
 import type { CartItem } from '../utils/types';
 
 function Product() {
+  const [selectedSize, setSelectedSize] = useState<string>('');
+  const [selectedColour, setSelectedColour] = useState<string>('');
+
   const { id } = useParams<{ id: string }>();
   const dispatch = useDispatch();
 
@@ -18,9 +22,15 @@ function Product() {
       name: product?.name || '',
       price: product?.price || 0,
       quantity: 1,
+      size: selectedSize,
+      colour: selectedColour,
     };
 
-    dispatch(addToCart(cartItem));
+    if (!selectedSize || !selectedColour) {
+      alert('Please select a size and colour');
+    } else {
+      dispatch(addToCart(cartItem));
+    }
   }
 
   return (
@@ -69,8 +79,13 @@ function Product() {
               <select
                 name='size'
                 id='size'
+                value={selectedSize}
+                onChange={(e) => setSelectedSize(e.target.value)}
                 className='border border-gray-300 rounded-lg px-3 py-2 w-full'
               >
+                <option value='' disabled hidden>
+                  Select Size
+                </option>
                 {product.sizes.map((size) => (
                   <option key={size} value={size}>
                     {size}
@@ -88,8 +103,13 @@ function Product() {
               <select
                 name='colour'
                 id='colour'
+                value={selectedColour}
+                onChange={(e) => setSelectedColour(e.target.value)}
                 className='border border-gray-300 rounded-lg px-3 py-2 w-full'
               >
+                <option value='' disabled hidden>
+                  Select Size
+                </option>
                 {product.colors.map((colour) => (
                   <option key={colour} value={colour}>
                     {colour}
