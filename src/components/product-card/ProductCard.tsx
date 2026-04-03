@@ -49,11 +49,35 @@ function ProductCard({ product }: ProductProps) {
               '☆'.repeat(5 - Math.floor(product.rating))}
           </div>
         )}
+
         <p className='text-indigo-500 font-bold mt-2'>${product.price}</p>
+
+        {product.sizes && (
+          <select className='mt-2 border rounded p-1 text-sm cursor-pointer'>
+            {product.sizes.map((size) => (
+              <option key={size} value={size}>
+                Size: {size}
+              </option>
+            ))}
+          </select>
+        )}
+
+        {product.colors && (
+          <div className='flex gap-2 mt-2'>
+            {product.colors.map((colour) => (
+              <button
+                key={colour}
+                type='button'
+                className='w-6 h-6 rounded-full border-2 border-gray-300 cursor-pointer'
+                style={{ backgroundColor: colour }}
+              />
+            ))}
+          </div>
+        )}
 
         <button
           disabled={!product.inStock}
-          className={`mt-auto py-2 rounded-lg text-white font-semibold transition ${
+          className={`mt-2 py-2 rounded-lg text-white font-semibold transition ${
             product.inStock
               ? 'bg-indigo-500 hover:bg-indigo-600 cursor-pointer'
               : 'bg-gray-300 cursor-not-allowed'
