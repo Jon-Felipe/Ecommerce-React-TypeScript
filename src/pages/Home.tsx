@@ -4,7 +4,7 @@ import ProductList from '../components/product-list/ProductList';
 
 function Home() {
   return (
-    <main>
+    <div>
       <Hero />
       <section className='max-w-7xl mx-auto px-4 md:px-6 py-12'>
         <h2 className='text-3xl font-bold mb-8 text-gray-900'>
@@ -13,7 +13,7 @@ function Home() {
 
         <ProductList />
       </section>
-    </main>
+    </div>
   );
 }
 

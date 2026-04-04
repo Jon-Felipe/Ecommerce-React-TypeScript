@@ -1,6 +1,6 @@
 function About() {
   return (
-    <main className='max-w-7xl mx-auto px-4 md:px-6 py-12'>
+    <div className='max-w-7xl mx-auto px-4 md:px-6 py-12'>
       <section className='bg-indigo-50 rounded-xl p-10 mb-12 flex flex-col md:flex-row items-center gap-8'>
         <div className='flex-1'>
           <h1 className='text-4xl md:text-5xl font-bold text-gray-900 mb-4'>
@@ -43,7 +43,7 @@ function About() {
           comfortable, and inspired.
         </p>
       </section>
-    </main>
+    </div>
   );
 }
 

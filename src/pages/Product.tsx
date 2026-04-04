@@ -35,7 +35,7 @@ function Product() {
   }
 
   return (
-    <main className='max-w-7xl mx-auto px-4 md:px-6 py-12'>
+    <div className='max-w-7xl mx-auto px-4 md:px-6 py-12'>
       <p className='text-sm mb-6 text-gray-500'>
         <Link to='/products' className='hover:underline text-indigo-500'>
           &larr; Back to Product
@@ -146,7 +146,7 @@ function Product() {
           <p className='text-gray-700'>{product?.description}</p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 
