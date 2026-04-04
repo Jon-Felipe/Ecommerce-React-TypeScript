@@ -19,7 +19,7 @@ function Product() {
 
   function handleOnAddToCart() {
     const cartItem: CartItem = {
-      id: product?.id || '',
+      id: product?.id.toString() || '',
       name: product?.name || '',
       price: product?.price || 0,
       quantity: selectedQuantity,
