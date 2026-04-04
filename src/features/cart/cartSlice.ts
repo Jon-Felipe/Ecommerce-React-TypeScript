@@ -33,9 +33,16 @@ export const cartSlice = createSlice({
       state.totalQuantity += payload.quantity;
       state.totalPrice += payload.price * payload.quantity;
     },
+    removeFromCart: (
+      state,
+      { payload }: PayloadAction<Pick<CartItem, 'id'>>,
+    ) => {
+      const newCartItems = state.items.filter((item) => item.id !== payload.id);
+      state.items = newCartItems;
+    },
   },
 });
 
-export const { addToCart } = cartSlice.actions;
+export const { addToCart, removeFromCart } = cartSlice.actions;
 
 export default cartSlice.reducer;

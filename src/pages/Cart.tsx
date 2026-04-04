@@ -1,10 +1,12 @@
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 // extras
 import type { RootState } from '../store';
+import { removeFromCart } from '../features/cart/cartSlice';
 import { products } from '../utils/constants';
 
 function Cart() {
+  const dispatch = useDispatch();
   const cart = useSelector((state: RootState) => state.cart);
 
   return (
@@ -48,7 +50,12 @@ function Cart() {
                   </div>
                 </div>
 
-                <button className='text-red-500 text-sm cursor-pointer'>
+                <button
+                  className='text-red-500 text-sm cursor-pointer'
+                  onClick={() =>
+                    dispatch(removeFromCart({ id: item.id.toString() }))
+                  }
+                >
                   Remove
                 </button>
               </div>
