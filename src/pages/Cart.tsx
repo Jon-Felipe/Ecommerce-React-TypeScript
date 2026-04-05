@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 // extras
 import type { RootState } from '../store';
-import { removeFromCart } from '../features/cart/cartSlice';
+import { removeFromCart, toggleCartQuantity } from '../features/cart/cartSlice';
 import { products } from '../utils/constants';
 
 function Cart() {
@@ -44,9 +44,33 @@ function Cart() {
                   </p>
 
                   <div className='flex items-center gap-2 mt-3'>
-                    <button className='px-2 py-1 bg-gray-200 rounded'>-</button>
+                    <button
+                      onClick={() => {
+                        dispatch(
+                          toggleCartQuantity({
+                            id: item.id,
+                            action: 'decrease',
+                          }),
+                        );
+                      }}
+                      className='px-2 py-1 bg-gray-200 rounded'
+                    >
+                      -
+                    </button>
                     <span>{item.quantity}</span>
-                    <button className='px-2 py-1 bg-gray-200 rounded'>+</button>
+                    <button
+                      onClick={() => {
+                        dispatch(
+                          toggleCartQuantity({
+                            id: item.id,
+                            action: 'increase',
+                          }),
+                        );
+                      }}
+                      className='px-2 py-1 bg-gray-200 rounded'
+                    >
+                      +
+                    </button>
                   </div>
                 </div>
 

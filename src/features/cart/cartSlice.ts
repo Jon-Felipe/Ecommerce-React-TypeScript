@@ -4,6 +4,13 @@ import type { PayloadAction } from '@reduxjs/toolkit';
 // extras
 import type { CartItem } from '../../utils/types';
 
+type QuantityAction = 'increase' | 'decrease';
+
+interface ToggleCartPayload {
+  id: CartItem['id'];
+  action: QuantityAction;
+}
+
 export interface CartState {
   items: CartItem[];
   totalQuantity: number;
@@ -40,9 +47,35 @@ export const cartSlice = createSlice({
       const newCartItems = state.items.filter((item) => item.id !== payload.id);
       state.items = newCartItems;
     },
+    toggleCartQuantity: (
+      state,
+      { payload }: PayloadAction<ToggleCartPayload>,
+    ) => {
+      const { id, action } = payload;
+
+      const cartItemIndex = state.items.findIndex((item) => item.id === id);
+      if (cartItemIndex === -1) return;
+
+      const item = state.items[cartItemIndex];
+
+      if (action === 'decrease') {
+        if (item.quantity === 1) {
+          state.items.splice(cartItemIndex, 1);
+        } else {
+          item.quantity -= 1;
+        }
+        state.totalQuantity -= 1;
+        state.totalPrice -= item.price;
+      } else {
+        item.quantity += 1;
+        state.totalQuantity += 1;
+        state.totalPrice += item.price;
+      }
+    },
   },
 });
 
-export const { addToCart, removeFromCart } = cartSlice.actions;
+export const { addToCart, removeFromCart, toggleCartQuantity } =
+  cartSlice.actions;
 
 export default cartSlice.reducer;
