@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useSelector } from 'react-redux';
+import { FiLogIn, FiUser, FiShoppingCart } from 'react-icons/fi';
 import type { RootState } from '../../store';
 
 // components
@@ -8,6 +9,8 @@ import Search from '../search/Search';
 
 // extras
 import { navLinks } from '../../utils/constants';
+
+const isAuthenticated = false;
 
 function Header() {
   const [search, setSearch] = useState<string>('');
@@ -45,15 +48,34 @@ function Header() {
             ))}
           </ul>
         </nav>
-        <Link
-          to='/cart'
-          className='relative cursor-pointer text-slate-700 hover:text-indigo-600 transition'
-        >
-          🛒
-          <span className='absolute -top-2 -right-2 bg-indigo-500 text-white text-xs px-1.5 rounded-full'>
-            {cartItems.length}
-          </span>
-        </Link>
+
+        <div className='flex items-center gap-5 shrink-0'>
+          {!isAuthenticated ? (
+            <Link
+              to='/login'
+              className='text-slate-700 hover:text-indigo-600 transition text-xl'
+            >
+              <FiLogIn />
+            </Link>
+          ) : (
+            <Link
+              to='/profile'
+              className='text-slate-700 hover:text-indigo-600 transition text-xl'
+            >
+              <FiUser />
+            </Link>
+          )}
+
+          <Link
+            to='/cart'
+            className='relative cursor-pointer text-slate-700 hover:text-indigo-600 transition'
+          >
+            <FiShoppingCart />
+            <span className='absolute -top-2 -right-2 bg-indigo-500 text-white text-xs px-1.5 rounded-full'>
+              {cartItems.length}
+            </span>
+          </Link>
+        </div>
       </div>
     </header>
   );
