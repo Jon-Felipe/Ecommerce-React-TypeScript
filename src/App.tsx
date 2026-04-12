@@ -7,7 +7,8 @@ import Products from './pages/Products';
 import Product from './pages/Product';
 import Contact from './pages/Contact';
 import Cart from './pages/Cart';
-import Auth from './pages/Auth';
+import Login from './pages/Login';
+import Register from './pages/Register';
 
 // components
 import MainLayout from './components/shared/MainLayout';
@@ -22,7 +23,8 @@ function App() {
         <Route path='/products/:id' element={<Product />} />
         <Route path='/contact' element={<Contact />} />
         <Route path='/cart' element={<Cart />} />
-        <Route path='/login' element={<Auth />} />
+        <Route path='/login' element={<Login />} />
+        <Route path='/register' element={<Register />} />
       </Route>
     </Routes>
   );
