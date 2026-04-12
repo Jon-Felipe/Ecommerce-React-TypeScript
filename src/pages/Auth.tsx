@@ -11,6 +11,7 @@ type RegisterForm = {
   lastName: string;
   email: string;
   password: string;
+  confirmPassword: string;
 };
 
 function Auth() {
@@ -24,6 +25,7 @@ function Auth() {
     lastName: '',
     email: '',
     password: '',
+    confirmPassword: '',
   });
 
   function handleLoginChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -35,7 +37,7 @@ function Auth() {
     });
   }
 
-  function handlRegisterChange(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleRegisterChange(e: React.ChangeEvent<HTMLInputElement>) {
     const name = e.target.name as keyof RegisterForm;
     const value = e.target.value;
 
@@ -52,48 +54,84 @@ function Auth() {
         </h2>
 
         <form className='space-y-4'>
-          {!isLogin && (
-            <div className='flex flex-col md:flex-row items-center gap-y-4 md:gap-x-2'>
+          {isLogin && (
+            <>
               <input
-                type='text'
-                name='firstName'
-                value={registerData.firstName}
-                onChange={handlRegisterChange}
-                placeholder='First Name'
+                type='email'
+                name='email'
+                value={loginData.email}
+                onChange={handleLoginChange}
+                placeholder='Email'
                 className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
                 required
               />
+
               <input
-                type='text'
-                name='lastName'
-                value={registerData.lastName}
-                onChange={handlRegisterChange}
-                placeholder='Last Name'
+                type='password'
+                name='password'
+                value={loginData.password}
+                onChange={handleLoginChange}
+                placeholder='Password'
                 className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
                 required
               />
-            </div>
+            </>
           )}
 
-          <input
-            type='email'
-            name='email'
-            value={loginData.email}
-            onChange={handleLoginChange}
-            placeholder='Email'
-            className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
-            required
-          />
+          {!isLogin && (
+            <>
+              <div className='flex flex-col md:flex-row items-center gap-y-4 md:gap-x-2'>
+                <input
+                  type='text'
+                  name='firstName'
+                  value={registerData.firstName}
+                  onChange={handleRegisterChange}
+                  placeholder='First Name'
+                  className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
+                  required
+                />
+                <input
+                  type='text'
+                  name='lastName'
+                  value={registerData.lastName}
+                  onChange={handleRegisterChange}
+                  placeholder='Last Name'
+                  className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
+                  required
+                />
+              </div>
 
-          <input
-            type='password'
-            name='password'
-            value={loginData.password}
-            onChange={handleLoginChange}
-            placeholder='Password'
-            className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
-            required
-          />
+              <input
+                type='email'
+                name='email'
+                value={registerData.email}
+                onChange={handleRegisterChange}
+                placeholder='Email'
+                className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
+                required
+              />
+
+              <input
+                type='password'
+                name='password'
+                value={registerData.password}
+                onChange={handleRegisterChange}
+                placeholder='Password'
+                className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
+                required
+              />
+
+              <input
+                type='password'
+                name='confirmPassword'
+                value={registerData.confirmPassword}
+                onChange={handleRegisterChange}
+                placeholder='Confirm Password'
+                className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
+                required
+              />
+            </>
+          )}
 
           <button
             type='submit'
