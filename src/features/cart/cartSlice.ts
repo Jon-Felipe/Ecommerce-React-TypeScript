@@ -44,8 +44,13 @@ export const cartSlice = createSlice({
       state,
       { payload }: PayloadAction<Pick<CartItem, 'id'>>,
     ) => {
-      const newCartItems = state.items.filter((item) => item.id !== payload.id);
-      state.items = newCartItems;
+      const item = state.items.find((item) => item.id === payload.id);
+      if (!item) return;
+
+      state.totalQuantity -= item.quantity;
+      state.totalPrice -= item.price * item.quantity;
+
+      state.items = state.items.filter((item) => item.id !== payload.id);
     },
     toggleCartQuantity: (
       state,
