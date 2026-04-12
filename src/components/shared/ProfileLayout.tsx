@@ -13,17 +13,17 @@ function ProfileLayout() {
   return (
     <div className='min-h-screen flex bg-slate-50'>
       <aside className='w-64 bg-white border-r p-6'>
-        <p className='text-al font-bold mb-6'>My Account</p>
+        <h2 className='text-xl font-bold mb-6'>My Account</h2>
 
         <nav className='space-y-3'>
           <NavLink
-            to='/profile'
+            to=''
             end
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg transition ${
+              `flex items-center gap-3 px-3 py-2 rounded-lg transition border-l-4 ${
                 isActive
-                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-l-4 border-indigo-500'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-indigo-500'
+                  : 'text-slate-600 hover:bg-slate-100 border-transparent'
               }`
             }
           >
@@ -31,12 +31,12 @@ function ProfileLayout() {
             Profile
           </NavLink>
           <NavLink
-            to='/profile/orders'
+            to='orders'
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg transition ${
+              `flex items-center gap-3 px-3 py-2 rounded-lg transition border-l-4 ${
                 isActive
-                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-l-4 border-indigo-500'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-indigo-500'
+                  : 'text-slate-600 hover:bg-slate-100 border-transparent'
               }`
             }
           >
@@ -44,12 +44,12 @@ function ProfileLayout() {
             Orders
           </NavLink>
           <NavLink
-            to='/profile/address'
+            to='address'
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg transition ${
+              `flex items-center gap-3 px-3 py-2 rounded-lg transition border-l-4 ${
                 isActive
-                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-l-4 border-indigo-500'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-indigo-500'
+                  : 'text-slate-600 hover:bg-slate-100 border-transparent'
               }`
             }
           >
@@ -57,12 +57,12 @@ function ProfileLayout() {
             Address
           </NavLink>
           <NavLink
-            to='/profile/settings'
+            to='settings'
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg transition ${
+              `flex items-center gap-3 px-3 py-2 rounded-lg transition border-l-4 ${
                 isActive
-                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-l-4 border-indigo-500'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-indigo-500'
+                  : 'text-slate-600 hover:bg-slate-100 border-transparent'
               }`
             }
           >
@@ -72,7 +72,7 @@ function ProfileLayout() {
         </nav>
       </aside>
 
-      <main className='flex-1 p-6'>
+      <main className='flex-1 p-6 min-w-0'>
         <div className='mb-6'>
           <h1 className='text-2xl font-bold'>Welcome, {user.firstName}</h1>
           <p className='text-sm text-slate-500'>
