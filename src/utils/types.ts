@@ -34,6 +34,7 @@ export type User = {
   email: string;
   firstName: string;
   lastName: string;
+  phoneNumber: string;
   address: Address;
   role: 'customer' | 'admin';
 };
@@ -44,5 +45,4 @@ export type Address = {
   city: string;
   postalCode: string;
   country: string;
-  phoneNumber: string;
 };

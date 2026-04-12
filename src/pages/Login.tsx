@@ -37,6 +37,7 @@ function Login() {
       email: 'john.doe@example.com',
       firstName: 'John',
       lastName: 'Doe',
+      phoneNumber: '+27 82 123 4567',
       role: 'customer',
       address: {
         id: 'a1',
@@ -44,7 +45,6 @@ function Login() {
         city: 'Johannesburg',
         postalCode: '2000',
         country: 'South Africa',
-        phoneNumber: '+27 82 123 4567',
       },
     };
 
