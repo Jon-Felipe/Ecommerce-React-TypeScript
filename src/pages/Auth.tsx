@@ -13,13 +13,22 @@ function Auth() {
 
         <form className='space-y-4'>
           {!isLogin && (
-            <input
-              type='text'
-              name='name'
-              placeholder='Full Name'
-              className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
-              required
-            />
+            <div className='flex flex-col md:flex-row items-center gap-y-4 md:gap-x-2'>
+              <input
+                type='text'
+                name='firstName'
+                placeholder='First Name'
+                className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
+                required
+              />
+              <input
+                type='text'
+                name='lastName'
+                placeholder='Last Name'
+                className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
+                required
+              />
+            </div>
           )}
 
           <input
