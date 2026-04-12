@@ -1,8 +1,48 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router';
+
+type LoginForm = {
+  email: string;
+  password: string;
+};
+
+type RegisterForm = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+};
 
 function Auth() {
   const [isLogin, setIsLogin] = useState<boolean>(true);
+  const [loginData, setLoginData] = useState<LoginForm>({
+    email: '',
+    password: '',
+  });
+  const [registerData, setRegisterData] = useState<RegisterForm>({
+    firstName: '',
+    lastName: '',
+    email: '',
+    password: '',
+  });
+
+  function handleLoginChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const name = e.target.name as keyof LoginForm;
+    const value = e.target.value;
+
+    setLoginData((prevState) => {
+      return { ...prevState, [name]: value };
+    });
+  }
+
+  function handlRegisterChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const name = e.target.name as keyof RegisterForm;
+    const value = e.target.value;
+
+    setRegisterData((prevState) => {
+      return { ...prevState, [name]: value };
+    });
+  }
 
   return (
     <div className='min-h-screen flex items-center justify-center bg-slate-100 px-4'>
@@ -17,6 +57,8 @@ function Auth() {
               <input
                 type='text'
                 name='firstName'
+                value={registerData.firstName}
+                onChange={handlRegisterChange}
                 placeholder='First Name'
                 className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
                 required
@@ -24,6 +66,8 @@ function Auth() {
               <input
                 type='text'
                 name='lastName'
+                value={registerData.lastName}
+                onChange={handlRegisterChange}
                 placeholder='Last Name'
                 className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
                 required
@@ -34,6 +78,8 @@ function Auth() {
           <input
             type='email'
             name='email'
+            value={loginData.email}
+            onChange={handleLoginChange}
             placeholder='Email'
             className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
             required
@@ -42,6 +88,8 @@ function Auth() {
           <input
             type='password'
             name='password'
+            value={loginData.password}
+            onChange={handleLoginChange}
             placeholder='Password'
             className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
             required
