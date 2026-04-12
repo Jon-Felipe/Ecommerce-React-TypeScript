@@ -10,6 +10,7 @@ import Cart from './pages/Cart';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
+import Orders from './pages/Orders';
 
 // components
 import MainLayout from './components/shared/MainLayout';
@@ -29,6 +30,7 @@ function App() {
         <Route path='/register' element={<Register />} />
         <Route path='/profile' element={<ProfileLayout />}>
           <Route index element={<Profile />} />
+          <Route path='orders' element={<Orders />} />
         </Route>
       </Route>
     </Routes>
