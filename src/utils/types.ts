@@ -34,7 +34,7 @@ export type User = {
   email: string;
   firstName: string;
   lastName: string;
-  address: Address[];
+  address: Address;
   role: 'customer' | 'admin';
 };
 

@@ -1,4 +1,4 @@
-import type { NavLink, Product } from './types';
+import type { NavLink, Product, User } from './types';
 
 export const navLinks: NavLink[] = [
   {
@@ -234,4 +234,52 @@ export const brands = [
   'SunnyStyle',
   'FastFeet',
   'PrintWorld',
+];
+
+export const dummyUsers: User[] = [
+  {
+    id: 'u1',
+    email: 'john.doe@example.com',
+    firstName: 'John',
+    lastName: 'Doe',
+    role: 'customer',
+    address: {
+      id: 'a1',
+      street: '123 Main Street',
+      city: 'Johannesburg',
+      postalCode: '2000',
+      country: 'South Africa',
+      phoneNumber: '+27 82 123 4567',
+    },
+  },
+  {
+    id: 'u2',
+    email: 'jane.smith@example.com',
+    firstName: 'Jane',
+    lastName: 'Smith',
+    role: 'customer',
+    address: {
+      id: 'a2',
+      street: '45 Oak Avenue',
+      city: 'Cape Town',
+      postalCode: '8001',
+      country: 'South Africa',
+      phoneNumber: '+27 71 987 6543',
+    },
+  },
+  {
+    id: 'u3',
+    email: 'admin.store@example.com',
+    firstName: 'Admin',
+    lastName: 'User',
+    role: 'admin',
+    address: {
+      id: 'a4',
+      street: '1 Admin Plaza',
+      city: 'Pretoria',
+      postalCode: '0001',
+      country: 'South Africa',
+      phoneNumber: '+27 60 222 3333',
+    },
+  },
 ];
