@@ -1,5 +1,6 @@
 import { Navigate, Outlet, NavLink } from 'react-router';
 import { useSelector } from 'react-redux';
+import { FiBox, FiMapPin, FiSettings, FiUser } from 'react-icons/fi';
 import type { RootState } from '../../store';
 
 function ProfileLayout() {
@@ -19,49 +20,53 @@ function ProfileLayout() {
             to='/profile'
             end
             className={({ isActive }) =>
-              `block px-3 py-2 rounded-lg transition ${
+              `flex items-center gap-3 px-3 py-2 rounded-lg transition ${
                 isActive
-                  ? 'bg-indigo-100 text-indigo-600 font-semibold'
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-l-4 border-indigo-500'
                   : 'text-slate-600 hover:bg-slate-100'
               }`
             }
           >
+            <FiUser />
             Profile
           </NavLink>
           <NavLink
             to='/profile/orders'
             className={({ isActive }) =>
-              `block px-3 py-2 rounded-lg transition ${
+              `flex items-center gap-3 px-3 py-2 rounded-lg transition ${
                 isActive
-                  ? 'bg-indigo-100 text-indigo-600 font-semibold'
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-l-4 border-indigo-500'
                   : 'text-slate-600 hover:bg-slate-100'
               }`
             }
           >
+            <FiBox />
             Orders
           </NavLink>
           <NavLink
             to='/profile/address'
             className={({ isActive }) =>
-              `block px-3 py-2 rounded-lg transition ${
+              `flex items-center gap-3 px-3 py-2 rounded-lg transition ${
                 isActive
-                  ? 'bg-indigo-100 text-indigo-600 font-semibold'
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-l-4 border-indigo-500'
                   : 'text-slate-600 hover:bg-slate-100'
               }`
             }
           >
+            <FiMapPin />
             Address
           </NavLink>
           <NavLink
             to='/profile/settings'
             className={({ isActive }) =>
-              `block px-3 py-2 rounded-lg transition ${
+              `flex items-center gap-3 px-3 py-2 rounded-lg transition ${
                 isActive
-                  ? 'bg-indigo-100 text-indigo-600 font-semibold'
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold border-l-4 border-indigo-500'
                   : 'text-slate-600 hover:bg-slate-100'
               }`
             }
           >
+            <FiSettings />
             Settings
           </NavLink>
         </nav>
