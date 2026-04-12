@@ -88,7 +88,7 @@ function Register() {
 
           <button
             type='submit'
-            className='w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition'
+            className='w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition cursor-pointer'
           >
             Sign Up
           </button>
