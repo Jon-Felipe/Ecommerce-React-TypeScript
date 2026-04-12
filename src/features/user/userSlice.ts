@@ -17,9 +17,12 @@ export const userSlice = createSlice({
     loginUser: (state, action: PayloadAction<User>) => {
       state.user = action.payload;
     },
+    logoutUser: (state) => {
+      state.user = null;
+    },
   },
 });
 
-export const { loginUser } = userSlice.actions;
+export const { loginUser, logoutUser } = userSlice.actions;
 
 export default userSlice.reducer;

@@ -1,10 +1,13 @@
-import { Navigate, Outlet, NavLink } from 'react-router';
-import { useSelector } from 'react-redux';
+import { Navigate, Outlet, NavLink, useNavigate } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
 import { FiBox, FiMapPin, FiSettings, FiUser } from 'react-icons/fi';
+import { logoutUser } from '../../features/user/userSlice';
 import type { RootState } from '../../store';
 
 function ProfileLayout() {
+  const dispatch = useDispatch();
   const { user } = useSelector((state: RootState) => state.user);
+  const navigate = useNavigate();
 
   if (!user) {
     return <Navigate to='/login' replace />;
@@ -70,6 +73,15 @@ function ProfileLayout() {
             Settings
           </NavLink>
         </nav>
+        <button
+          onClick={() => {
+            dispatch(logoutUser());
+            navigate('/login');
+          }}
+          className='mt-6 w-full text-left px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 transition cursor-pointer'
+        >
+          Logout
+        </button>
       </aside>
 
       <main className='flex-1 p-6 min-w-0'>
