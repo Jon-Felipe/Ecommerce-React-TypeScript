@@ -27,8 +27,8 @@ function App() {
         <Route path='/cart' element={<Cart />} />
         <Route path='/login' element={<Login />} />
         <Route path='/register' element={<Register />} />
-        <Route element={<ProfileLayout />}>
-          <Route path='/profile' element={<Profile />} />
+        <Route path='/profile' element={<ProfileLayout />}>
+          <Route index element={<Profile />} />
         </Route>
       </Route>
     </Routes>
