@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { useDispatch } from 'react-redux';
+
+// extras
+import type { User } from '../utils/types';
+import { loginUser } from '../features/user/userSlice';
 
 type LoginForm = {
   email: string;
@@ -12,6 +17,9 @@ function Login() {
     password: '',
   });
 
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
   function handleLoginChange(e: React.ChangeEvent<HTMLInputElement>) {
     const name = e.target.name as keyof LoginForm;
     const value = e.target.value;
@@ -21,12 +29,39 @@ function Login() {
     });
   }
 
+  function handleOnSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const user: User = {
+      id: 'u1',
+      email: 'john.doe@example.com',
+      firstName: 'John',
+      lastName: 'Doe',
+      role: 'customer',
+      address: {
+        id: 'a1',
+        street: '123 Main Street',
+        city: 'Johannesburg',
+        postalCode: '2000',
+        country: 'South Africa',
+        phoneNumber: '+27 82 123 4567',
+      },
+    };
+
+    if (!loginData.email || !loginData.password) {
+      return alert('Please provide an email and password');
+    } else {
+      dispatch(loginUser(user));
+      navigate('/');
+    }
+  }
+
   return (
     <div className='min-h-screen flex items-center justify-center bg-slate-100 px-4'>
       <div className='w-full max-w-md bg-white p-8 rounded-2xl shadow-lg'>
         <h2 className='text-2xl font-bold text-center mb-6'>Welcome Back 👋</h2>
 
-        <form className='space-y-4'>
+        <form onSubmit={handleOnSubmit} className='space-y-4'>
           <input
             type='email'
             name='email'

@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-// import type { PayloadAction } from '@reduxjs/toolkit';
-// import type { RootState } from '../../app/store';
+import type { PayloadAction } from '@reduxjs/toolkit';
 import type { User } from '../../utils/types';
 
 interface UserState {
@@ -14,9 +13,13 @@ const initialState: UserState = {
 export const userSlice = createSlice({
   name: 'user',
   initialState,
-  reducers: {},
+  reducers: {
+    loginUser: (state, action: PayloadAction<User>) => {
+      state.user = action.payload;
+    },
+  },
 });
 
-// export const {} = userSlice.actions;
+export const { loginUser } = userSlice.actions;
 
 export default userSlice.reducer;
