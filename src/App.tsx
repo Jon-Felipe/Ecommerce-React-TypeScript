@@ -9,9 +9,11 @@ import Contact from './pages/Contact';
 import Cart from './pages/Cart';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Profile from './pages/Profile';
 
 // components
 import MainLayout from './components/shared/MainLayout';
+import ProfileLayout from './components/shared/ProfileLayout';
 
 function App() {
   return (
@@ -25,6 +27,9 @@ function App() {
         <Route path='/cart' element={<Cart />} />
         <Route path='/login' element={<Login />} />
         <Route path='/register' element={<Register />} />
+        <Route element={<ProfileLayout />}>
+          <Route path='/profile' element={<Profile />} />
+        </Route>
       </Route>
     </Routes>
   );
