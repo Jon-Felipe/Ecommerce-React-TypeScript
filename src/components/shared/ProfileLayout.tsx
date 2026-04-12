@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from 'react-router';
+import { Navigate, Outlet, NavLink } from 'react-router';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../../store';
 
@@ -10,8 +10,70 @@ function ProfileLayout() {
   }
 
   return (
-    <div className='min-h-screen flex flex-col'>
-      <main className='flex-1'>
+    <div className='min-h-screen flex bg-slate-50'>
+      <aside className='w-64 bg-white border-r p-6'>
+        <p className='text-al font-bold mb-6'>My Account</p>
+
+        <nav className='space-y-3'>
+          <NavLink
+            to='/profile'
+            end
+            className={({ isActive }) =>
+              `block px-3 py-2 rounded-lg transition ${
+                isActive
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`
+            }
+          >
+            Profile
+          </NavLink>
+          <NavLink
+            to='/profile/orders'
+            className={({ isActive }) =>
+              `block px-3 py-2 rounded-lg transition ${
+                isActive
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`
+            }
+          >
+            Orders
+          </NavLink>
+          <NavLink
+            to='/profile/address'
+            className={({ isActive }) =>
+              `block px-3 py-2 rounded-lg transition ${
+                isActive
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`
+            }
+          >
+            Address
+          </NavLink>
+          <NavLink
+            to='/profile/settings'
+            className={({ isActive }) =>
+              `block px-3 py-2 rounded-lg transition ${
+                isActive
+                  ? 'bg-indigo-100 text-indigo-600 font-semibold'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`
+            }
+          >
+            Settings
+          </NavLink>
+        </nav>
+      </aside>
+
+      <main className='flex-1 p-6'>
+        <div className='mb-6'>
+          <h1 className='text-2xl font-bold'>Welcome, {user.firstName}</h1>
+          <p className='text-sm text-slate-500'>
+            Manage your account details and orders
+          </p>
+        </div>
         <Outlet />
       </main>
     </div>
