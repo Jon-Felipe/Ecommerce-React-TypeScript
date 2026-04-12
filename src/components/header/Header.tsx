@@ -10,12 +10,11 @@ import Search from '../search/Search';
 // extras
 import { navLinks } from '../../utils/constants';
 
-const isAuthenticated = false;
-
 function Header() {
   const [search, setSearch] = useState<string>('');
 
   const cartItems = useSelector((state: RootState) => state.cart.items);
+  const { user } = useSelector((state: RootState) => state.user);
 
   return (
     <header className='sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-slate-200 shadow-sm'>
@@ -50,7 +49,7 @@ function Header() {
         </nav>
 
         <div className='flex items-center gap-5 shrink-0'>
-          {!isAuthenticated ? (
+          {user === null ? (
             <Link
               to='/login'
               className='text-slate-700 hover:text-indigo-600 transition text-xl'
