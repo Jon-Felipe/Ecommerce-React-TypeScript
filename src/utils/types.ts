@@ -28,3 +28,21 @@ export type CartItem = {
   size: string;
   colour: string;
 };
+
+export type User = {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  address: Address[];
+  role: 'customer' | 'admin';
+};
+
+export type Address = {
+  id: string;
+  street: string;
+  city: string;
+  postalCode: string;
+  country: string;
+  phoneNumber: string;
+};
