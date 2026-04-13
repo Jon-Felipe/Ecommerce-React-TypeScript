@@ -28,11 +28,12 @@ function App() {
         <Route path='/products/:id' element={<Product />} />
         <Route path='/contact' element={<Contact />} />
         <Route path='/cart' element={<Cart />} />
-        <Route path='/checkout' element={<Checkout />} />
         <Route path='/login' element={<Login />} />
         <Route path='/register' element={<Register />} />
 
         <Route element={<ProtectedRoute />}>
+          <Route path='/checkout' element={<Checkout />} />
+
           <Route path='/profile' element={<ProfileLayout />}>
             <Route index element={<Profile />} />
             <Route path='orders' element={<Orders />} />
