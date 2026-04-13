@@ -40,7 +40,6 @@ function Login() {
       phoneNumber: '+27 82 123 4567',
       role: 'customer',
       address: {
-        id: 'a1',
         street: '123 Main Street',
         city: 'Johannesburg',
         postalCode: '2000',
