@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
+import { Link } from 'react-router';
 
 // extras
 import type { RootState } from '../store';
@@ -101,9 +102,12 @@ function Cart() {
               </div>
             </div>
 
-            <button className='w-full mt-6 bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition'>
+            <Link
+              to='/checkout'
+              className='block w-full mt-6 text-center bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition'
+            >
               Checkout
-            </button>
+            </Link>
           </div>
         </div>
       )}
