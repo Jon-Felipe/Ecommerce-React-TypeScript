@@ -15,6 +15,7 @@ import Orders from './pages/Orders';
 
 // components
 import MainLayout from './components/shared/MainLayout';
+import ProtectedRoute from './components/shared/ProtectedRoute';
 import ProfileLayout from './components/shared/ProfileLayout';
 
 function App() {
@@ -30,9 +31,12 @@ function App() {
         <Route path='/checkout' element={<Checkout />} />
         <Route path='/login' element={<Login />} />
         <Route path='/register' element={<Register />} />
-        <Route path='/profile' element={<ProfileLayout />}>
-          <Route index element={<Profile />} />
-          <Route path='orders' element={<Orders />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path='/profile' element={<ProfileLayout />}>
+            <Route index element={<Profile />} />
+            <Route path='orders' element={<Orders />} />
+          </Route>
         </Route>
       </Route>
     </Routes>

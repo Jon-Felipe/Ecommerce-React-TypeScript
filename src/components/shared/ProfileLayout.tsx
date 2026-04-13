@@ -1,4 +1,4 @@
-import { Navigate, Outlet, NavLink, useNavigate } from 'react-router';
+import { Outlet, NavLink, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { FiBox, FiMapPin, FiSettings, FiUser } from 'react-icons/fi';
 import { logoutUser } from '../../features/user/userSlice';
@@ -8,10 +8,6 @@ function ProfileLayout() {
   const dispatch = useDispatch();
   const { user } = useSelector((state: RootState) => state.user);
   const navigate = useNavigate();
-
-  if (!user) {
-    return <Navigate to='/login' replace />;
-  }
 
   return (
     <div className='min-h-screen flex bg-slate-50'>
@@ -86,7 +82,7 @@ function ProfileLayout() {
 
       <main className='flex-1 p-6 min-w-0'>
         <div className='mb-6'>
-          <h1 className='text-2xl font-bold'>Welcome, {user.firstName}</h1>
+          <h1 className='text-2xl font-bold'>Welcome, {user?.firstName}</h1>
           <p className='text-sm text-slate-500'>
             Manage your account details and orders
           </p>
