@@ -1,3 +1,7 @@
+import { useSelector } from 'react-redux';
+import type { RootState } from '../store';
+
+// extras
 import type { CartItem } from '../utils/types';
 
 const mockCart: CartItem[] = [
@@ -12,6 +16,8 @@ const mockCart: CartItem[] = [
 ];
 
 function Checkout() {
+  const { user } = useSelector((state: RootState) => state.user);
+
   return (
     <div className='max-w-7xl mx-auto p-6'>
       <h1 className='text-2xl font-semibold mb-6'>Checkout</h1>
@@ -25,6 +31,7 @@ function Checkout() {
               <input
                 type='text'
                 name='firstName'
+                value={user?.firstName}
                 placeholder='First Name'
                 className='border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500'
                 required
@@ -32,6 +39,7 @@ function Checkout() {
               <input
                 type='text'
                 name='lastName'
+                value={user?.lastName}
                 placeholder='Last Name'
                 className='border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500'
                 required
@@ -41,6 +49,7 @@ function Checkout() {
             <input
               type='email'
               name='email'
+              value={user?.email}
               placeholder='Email'
               className='border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500 mt-4'
               required
@@ -48,6 +57,7 @@ function Checkout() {
             <input
               type='text'
               name='address'
+              value={user?.address.street}
               placeholder='Address'
               className='border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500 mt-4'
               required
@@ -57,6 +67,7 @@ function Checkout() {
               <input
                 type='text'
                 name='city'
+                value={user?.address.city}
                 placeholder='City'
                 className='border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500'
                 required
@@ -64,14 +75,16 @@ function Checkout() {
               <input
                 type='text'
                 name='country'
+                value={user?.address.country}
                 placeholder='Country'
                 className='border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500'
                 required
               />
               <input
                 type='text'
-                name='zip'
-                placeholder='ZIP Code'
+                name='postalCode'
+                value={user?.address.postalCode}
+                placeholder='Postal Code'
                 className='border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500'
                 required
               />
