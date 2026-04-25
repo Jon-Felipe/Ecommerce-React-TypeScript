@@ -1,33 +1,18 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useDispatch } from 'react-redux';
 
 // extras
 import type { User } from '../utils/types';
 import { loginUser } from '../features/user/userSlice';
-
-type LoginForm = {
-  email: string;
-  password: string;
-};
+import { useFormInput } from '../hooks/useFormInput';
 
 function Login() {
-  const [loginData, setLoginData] = useState<LoginForm>({
-    email: '',
-    password: '',
-  });
+  const email = useFormInput('');
+  const password = useFormInput('');
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
-  function handleLoginChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const name = e.target.name as keyof LoginForm;
-    const value = e.target.value;
-
-    setLoginData((prevState) => {
-      return { ...prevState, [name]: value };
-    });
-  }
 
   function handleOnSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -47,7 +32,7 @@ function Login() {
       },
     };
 
-    if (!loginData.email || !loginData.password) {
+    if (!email.value.trim() || !password.value.trim()) {
       return alert('Please provide an email and password');
     } else {
       dispatch(loginUser(user));
@@ -64,8 +49,8 @@ function Login() {
           <input
             type='email'
             name='email'
-            value={loginData.email}
-            onChange={handleLoginChange}
+            value={email.value}
+            onChange={email.onChange}
             placeholder='Email'
             className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
             required
@@ -74,8 +59,8 @@ function Login() {
           <input
             type='password'
             name='password'
-            value={loginData.password}
-            onChange={handleLoginChange}
+            value={password.value}
+            onChange={password.onChange}
             placeholder='Password'
             className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
             required

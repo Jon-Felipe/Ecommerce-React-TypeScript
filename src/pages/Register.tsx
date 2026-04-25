@@ -1,31 +1,14 @@
-import React, { useState } from 'react';
 import { Link } from 'react-router';
 
-type RegisterForm = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
+// extras
+import { useFormInput } from '../hooks/useFormInput';
 
 function Register() {
-  const [registerData, setRegisterData] = useState<RegisterForm>({
-    firstName: '',
-    lastName: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-  });
-
-  function handleRegisterChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const name = e.target.name as keyof RegisterForm;
-    const value = e.target.value;
-
-    setRegisterData((prevState) => {
-      return { ...prevState, [name]: value };
-    });
-  }
+  const firstName = useFormInput('');
+  const lastName = useFormInput('');
+  const email = useFormInput('');
+  const password = useFormInput('');
+  const confirmPassword = useFormInput('');
 
   return (
     <div className='min-h-screen flex items-center justify-center bg-slate-100 px-4'>
@@ -39,8 +22,8 @@ function Register() {
             <input
               type='text'
               name='firstName'
-              value={registerData.firstName}
-              onChange={handleRegisterChange}
+              value={firstName.value}
+              onChange={firstName.onChange}
               placeholder='First Name'
               className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
               required
@@ -48,8 +31,8 @@ function Register() {
             <input
               type='text'
               name='lastName'
-              value={registerData.lastName}
-              onChange={handleRegisterChange}
+              value={lastName.value}
+              onChange={lastName.onChange}
               placeholder='Last Name'
               className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
               required
@@ -59,8 +42,8 @@ function Register() {
           <input
             type='email'
             name='email'
-            value={registerData.email}
-            onChange={handleRegisterChange}
+            value={email.value}
+            onChange={email.onChange}
             placeholder='Email'
             className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
             required
@@ -69,8 +52,8 @@ function Register() {
           <input
             type='password'
             name='password'
-            value={registerData.password}
-            onChange={handleRegisterChange}
+            value={password.value}
+            onChange={password.onChange}
             placeholder='Password'
             className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
             required
@@ -79,8 +62,8 @@ function Register() {
           <input
             type='password'
             name='confirmPassword'
-            value={registerData.confirmPassword}
-            onChange={handleRegisterChange}
+            value={confirmPassword.value}
+            onChange={confirmPassword.onChange}
             placeholder='Confirm Password'
             className='w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none'
             required
